@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>湿度シミュレーター</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=BIZ+UDGothic:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>湿度シミュレーター</h1>
+    <div class="controls">
+      <label class="chk"><input type="checkbox" id="hum" checked> 湿度を表示</label>
+      <label class="chk"><input type="checkbox" id="dew"> 露点を表示</label>
+      <button class="btn" id="preset">教科書の例（25℃・12.8g）</button>
+    </div>
+  </header>
+
+  <div class="main">
+    <section class="panel">
+      <h2>気温と飽和水蒸気量</h2>
+      <svg id="graph" viewBox="0 0 720 470" role="img" aria-label="気温と飽和水蒸気量のグラフ。棒をドラッグして操作する"></svg>
+      <p class="hint">棒を<b>左右</b>にドラッグ → 気温が変わる　／　<b>上下</b>にドラッグ → 空気中の水の量が変わる</p>
+      <div class="legend">
+        <span><span class="sw room"></span>さらにふくむことのできる水蒸気</span>
+        <span><span class="sw vap"></span>ふくまれている水蒸気</span>
+        <span><span class="sw drp"></span>水滴（結露した水）</span>
+      </div>
+      <div class="nudge">
+        <button class="btn" data-t="-1">◀ 1℃下げる</button>
+        <button class="btn" data-t="1">1℃上げる ▶</button>
+        <button class="btn" data-w="-1">▼ 水 −1g</button>
+        <button class="btn" data-w="1">▲ 水 ＋1g</button>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="panel">
+        <h2>いまの空気（1m³あたり）</h2>
+        <dl class="nums">
+          <dt>気温</dt><dd><span id="vT"></span><small>℃</small></dd>
+          <dt><span class="sw room"></span>飽和水蒸気量</dt><dd><span id="vS"></span><small>g/m³</small></dd>
+          <dt><span class="sw vap"></span>ふくまれている水蒸気</dt><dd><span id="vV"></span><small>g/m³</small></dd>
+          <dt><span class="sw drp"></span>結露した水（水滴）</dt><dd><span id="vL"></span><small>g/m³</small></dd>
+          <dt id="dewLab" hidden>露点</dt><dd id="dewVal" hidden><span id="vD"></span><small>℃</small></dd>
+        </dl>
+      </section>
+
+      <section class="panel" id="humPanel">
+        <h2>湿度</h2>
+        <div class="frac" aria-live="polite">
+          <span class="f"><span class="lab">ふくまれている水蒸気量</span><span class="n" id="fN"></span><span class="d" id="fD"></span><span class="lab">飽和水蒸気量</span></span>
+          <span class="op">× 100 =</span>
+          <span class="big"><span id="fH"></span>%</span>
+        </div>
+        <div class="meter"><i id="meter"></i></div>
+      </section>
+    </div>
+  </div>
+</div>
+</body>
+</html>
