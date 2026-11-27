@@ -1,7 +1,7 @@
 import { TABLE, TMIN, TMAX, WMAX, r1, sat, dewPoint } from './data.js';
 
 // ---- 状態 ----
-const st={T:25, W:12.8, dew:false, hum:true};
+const st={T:25, W:12.8, dew:false, hum:true, drop:true};
 const derived=()=>{ const S=sat(st.T), V=r1(Math.min(st.W,S)), L=r1(Math.max(0,st.W-S));
   return {S,V,L,H:S>0?r1(V/S*100):0}; };
 
@@ -40,6 +40,10 @@ const satDot=el('circle',{r:6,fill:'var(--accent)',stroke:'var(--panel)','stroke
 const handle=el('g',{},gTop);
 el('line',{x1:-BW/2,x2:BW/2,y1:0,y2:0,stroke:'var(--vapor-edge)','stroke-width':6,'stroke-linecap':'butt'},handle);
 const tLabel=el('text',{'text-anchor':'middle','font-size':15,'font-weight':700,fill:'var(--fg)'},gTop);
+// 結露した水（水滴）の量：棒の濃い青の部分の横に出す
+const gDrop=el('g',{},graph);
+const dropLine=el('line',{stroke:'var(--drop)','stroke-width':1.5},gDrop);
+const dropLabel=el('text',{'font-size':14,'font-weight':700,fill:'var(--drop)'},gDrop);
 const hLabel=el('text',{'text-anchor':'middle','font-size':14,'font-weight':700,fill:'var(--fg)'},gTop);
 const hit=el('rect',{fill:'transparent',style:'cursor:grab'},gTop);
 
@@ -62,6 +66,17 @@ function drawGraph(){
     brk(12,V,'var(--vapor-edge)',`分子 ${V.toFixed(1)}g`,yV);
   }
   tLabel.setAttribute('x',xs(st.T)); tLabel.setAttribute('y',G.t+PH+44); tLabel.textContent=fmtT(st.T)+'℃';
+  // 結露の量（水滴があるときだけ）。ふだんは棒の左、左はしに近いときは右に出す
+  gDrop.style.display=(L>0&&st.drop)?'':'none';
+  if(L>0&&st.drop){
+    const left=st.T>-5, d=left?-1:1, bx=xs(st.T)+d*(BW/2), ym=(ys(S)+ys(S+L))/2;
+    let ly=ym+5; if(!left&&st.hum) ly=Math.min(ly,ys(S)-14);
+    dropLine.setAttribute('x1',bx); dropLine.setAttribute('x2',bx+d*10);
+    dropLine.setAttribute('y1',ym); dropLine.setAttribute('y2',ly-5);
+    dropLabel.setAttribute('x',bx+d*13); dropLabel.setAttribute('y',ly);
+    dropLabel.setAttribute('text-anchor',left?'end':'start');
+    dropLabel.textContent=`結露 ${L.toFixed(1)}g`;
+  }
   hLabel.setAttribute('x',xs(st.T));
   hLabel.setAttribute('y',Math.min(G.t+PH-8,ys(V/2)+5)); hLabel.textContent=H+'%';
   hit.setAttribute('x',x-24); hit.setAttribute('width',BW+48);
@@ -145,6 +160,7 @@ hit.addEventListener('pointerup',end); hit.addEventListener('pointercancel',end)
 document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.T=snapT(st.T+(+b.dataset.t));render();});
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{st.W=snapW(st.W+(+b.dataset.w));render();});
 $('hum').onchange=e=>{st.hum=e.target.checked;render();};
+$('drop').onchange=e=>{st.drop=e.target.checked;render();};
 $('dew').onchange=e=>{st.dew=e.target.checked;render();};
 $('preset').onclick=()=>{st.T=25;st.W=12.8;render();};
 render();
