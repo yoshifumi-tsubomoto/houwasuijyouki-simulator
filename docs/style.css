@@ -58,3 +58,5 @@ svg{display:block;width:100%;height:auto;font-family:var(--font)}
 .nudge{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.85rem;color:var(--muted);margin-top:6px}
 @media (prefers-reduced-motion:reduce){.meter i{transition:none}}
+.foot{max-width:1240px;margin:16px auto 0;font-size:.8rem;color:var(--muted);text-align:center}
+.foot a{color:var(--curve)}

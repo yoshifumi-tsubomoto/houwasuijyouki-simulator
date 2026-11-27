@@ -1,0 +1,21 @@
+name: 要望
+description: こんな機能がほしい、ここを変えてほしい
+title: "[要望] "
+labels: ["要望"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **生徒の名前や写真は、書いたり貼ったりしないでください。** ここに書いた内容は、だれでも見られます。
+  - type: textarea
+    id: what
+    attributes:
+      label: ほしいこと
+      description: どんなことができるとよいですか
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: 困っていること・使う場面
+      description: 授業のどんな場面で使いたいですか（なくてもかまいません）

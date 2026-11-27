@@ -1,0 +1,32 @@
+name: 不具合
+description: 思ったとおりに動かない、表示がおかしい
+title: "[不具合] "
+labels: ["不具合"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **生徒の名前や写真は、書いたり貼ったりしないでください。** ここに書いた内容は、だれでも見られます。
+  - type: textarea
+    id: what
+    attributes:
+      label: 起きたこと
+      description: 何をしたら、どうなりましたか（気温や水の量の値があれば書いてください）
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版
+      description: 画面のいちばん下に出る番号（例：1.0.0）
+  - type: dropdown
+    id: device
+    attributes:
+      label: 使っている端末
+      options:
+        - Chromebook
+        - Windows（Chrome）
+        - Windows（Edge）
+        - iPad
+        - Mac
+        - その他
